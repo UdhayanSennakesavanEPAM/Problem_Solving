@@ -16,15 +16,13 @@ Returns:
 """
 
 def rotate_array(nums: list[int], k: int) -> list[int]:
-    """
-    Rotate Array.
 
-    Args:
-        nums (list[int]): List of integers (0-indexed)
-        k (int): Number of steps to rotate
+    k = k % len(nums)
+    first = nums[-k:]
+    second = nums[0:-k]
 
-    Returns:
-        list[int]: Rotated array
-    """
+    first.extend(second)
+
+    return first
     # TODO: implement
     pass
