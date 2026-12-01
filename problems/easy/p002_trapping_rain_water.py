@@ -15,14 +15,29 @@ Returns:
 """
 
 def trapping_rain_water(height: list[int]) -> int:
-    """
-    Trapping Rain Water.
 
-    Args:
-        height (list[int]): Elevation map (0-indexed)
+    left_max = []
+    right_max = []
+    max =  height[0]
+    for i in range(0, len(height)):
+        if height[i] > max:
+            max = height[i]
+        left_max.append(max)
 
-    Returns:
-        int: Total units of trapped water
-    """
+
+    max = height[len(height)-1]
+    for i in range(len(height)-1, -1, -1):
+        if height[i] > max:
+            max = height[i]
+        right_max.append(max)
+
+    right_max.reverse()
+
+    res = 0
+
+    for i in range(0, len(height)):
+        res += (min(left_max[i], right_max[i]) - height[i])
+
+    return res
     # TODO: implement
     pass
