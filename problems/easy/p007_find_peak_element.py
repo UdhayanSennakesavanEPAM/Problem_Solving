@@ -15,14 +15,15 @@ Returns:
 """
 
 def find_peak_element(nums: list[int]) -> int:
-    """
-    Find Peak Element.
 
-    Args:
-        nums (list[int]): List of integers (0-indexed)
+    index = 0
+    peak = nums[0]
 
-    Returns:
-        int: Index of a peak element
-    """
+    for i in range(1, len(nums)):
+        if nums[i] > peak:
+            peak = nums[i]
+            index = i
+
+    return index
     # TODO: implement
     pass
