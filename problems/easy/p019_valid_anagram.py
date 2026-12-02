@@ -16,14 +16,6 @@ Returns:
 """
 
 def valid_anagram(s: str, t: str) -> bool:
-    """
-    Valid Anagram.
 
-    Args:
-        s (str): First string (0-indexed)
-        t (str): Second string (0-indexed)
-
-    Returns:
-        bool: True if t is an anagram of s, False otherwise
-    """
-    pass
+    return sorted(s) == sorted(t)
+    
