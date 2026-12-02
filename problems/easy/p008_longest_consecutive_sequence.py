@@ -14,13 +14,18 @@ Returns:
 """
 
 def longest_consecutive_sequence(nums: list[int]) -> int:
-    """
-    Longest Consecutive Sequence.
 
-    Args:
-        nums (list[int]): List of integers (0-indexed)
+    nums.sort()
+    count = 1
+    max = 0
+    for i in range(1, len(nums)):
+        if nums[i] == nums[i-1]+1:
+            count += 1
+            if count > max:
+                max = count
+        else:
+            count = 0
 
-    Returns:
-        int: Length of the longest consecutive sequence
-    """
-    pass
+    return max
+    
+    
