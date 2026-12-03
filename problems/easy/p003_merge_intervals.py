@@ -15,14 +15,21 @@ Returns:
 """
 
 def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
-    """
-    Merge Intervals.
 
-    Args:
-        intervals (list[list[int]]): List of intervals (0-indexed)
+    temp = intervals[0]
+    res = []
 
-    Returns:
-        list[list[int]]: Merged intervals
-    """
-    # TODO: implement
-    pass
+    for i in range(1, len(intervals)):
+
+        curr = intervals[i]
+
+        if curr[0] < temp[1]:
+            temp[1] = curr[1]
+
+        else:
+            res.append(temp)
+            temp = curr
+
+    res.append(temp)
+
+    return res
