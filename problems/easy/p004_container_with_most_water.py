@@ -15,14 +15,20 @@ Returns:
 """
 
 def container_with_most_water(height: list[int]) -> int:
-    """
-    Container With Most Water.
 
-    Args:
-        height (list[int]): Heights of lines (0-indexed)
+    left = 0
+    right = len(height) - 1
+    max_coverage = 0
 
-    Returns:
-        int: Maximum area of water container
-    """
-    # TODO: implement
-    pass
+    while left<right:
+        min_height = min(height[left], height[right])
+        coverage = min_height * (right-left)
+        max_coverage = max(coverage, max_coverage)
+
+        if height[left] < height[right]:
+            left += 1
+        else:
+            right -= 1
+
+    return max_coverage
+
