@@ -14,13 +14,15 @@ Returns:
 """
 
 def three_sum(nums: list[int]) -> list[list[int]]:
-    """
-    3Sum.
 
-    Args:
-        nums (list[int]): List of integers (0-indexed)
+    res = set()
+    for i in range(len(nums)-2):
+        for j in range(i+1, len(nums)-1):
+            for k in range(j+1, len(nums)):
+                total = nums[i] + nums[j] + nums[k]
+                if total == 0:
+                    res.add(tuple(sorted([nums[i], nums[j], nums[k]])))
 
-    Returns:
-        list[list[int]]: List of triplets that sum to zero
-    """
-    pass
+    return sorted([list(item) for item in res])
+
+
