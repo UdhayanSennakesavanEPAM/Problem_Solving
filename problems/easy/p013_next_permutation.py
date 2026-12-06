@@ -15,13 +15,24 @@ Returns:
 """
 
 def next_permutation(nums: list[int]) -> list[int]:
-    """
-    Next Permutation.
 
-    Args:
-        nums (list[int]): List of integers (0-indexed)
+    res = []
 
-    Returns:
-        list[int]: Next permutation
-    """
-    pass
+    def result(nums, path = []):
+        if len(nums) == 0:
+            res.append(path)
+            return
+
+        for i in range(len(nums)):
+            curr = nums[i]
+            remaining = nums[:i] + nums[i+1:]
+            result(remaining, path + [curr])
+
+    result(nums, [])
+
+    res.sort()
+
+    for i in range(len(res)):
+        if nums == res[i]:
+            return res[(i+1)%len(res)]
+
