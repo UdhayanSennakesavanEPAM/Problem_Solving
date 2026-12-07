@@ -14,13 +14,13 @@ Returns:
 """
 
 def group_anagrams(strs: list[str]) -> list[list[str]]:
-    """
-    Group Anagrams.
 
-    Args:
-        strs (list[str]): List of strings (0-indexed)
+    group = {}
+    for word in strs:
+        key = ''.join(sorted(word))
+        if key not in group:
+            group[key] = []
 
-    Returns:
-        list[list[str]]: Grouped anagrams
-    """
-    pass
+        group[key].append(word)
+
+    return list(group.values())
