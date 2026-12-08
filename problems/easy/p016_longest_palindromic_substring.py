@@ -15,13 +15,30 @@ Returns:
 """
 
 def longest_palindromic_substring(s: str) -> str:
-    """
-    Longest Palindromic Substring.
+    max_leng = 0
+    pallindrom = ""
 
-    Args:
-        s (str): Input string (0-indexed)
+    for i in range(0, len(s)):
+        sub_string = []
+        for j in range(i, len(s)):
+            sub_string.append(s[j])
+            if is_palindrom(sub_string):
+                if max_leng < len(sub_string):
+                    pallindrom = s[i:j+1]
+                    max_leng = len(pallindrom)
 
-    Returns:
-        str: Longest palindromic substring
-    """
-    pass
+    return pallindrom
+    
+
+def is_palindrom(sub_string):
+    i = 0
+    j = len(sub_string)-1
+
+    while i < j:
+        if sub_string[i] != sub_string[j]:
+            return False
+        else:
+            i += 1
+            j -= 1
+
+    return True
