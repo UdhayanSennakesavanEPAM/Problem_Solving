@@ -12,14 +12,17 @@ Examples:
 """
 
 def reverse_linked_list(head: list[int]) -> list[int]:  # return as list representation for stub:
-    """
-    Reverse Linked List.
 
-    Args:
-        head: list[int]: type
+    i = 0
+    j = len(head)-1
 
-    Returns:
-        list[int]  # return as list representation for stub: description
-    """
-    # TODO: implement
-    pass
+    while i<j:
+        temp = head[i]
+        head[i] = head[j]
+        head[j] = temp
+        i += 1
+        j -= 1
+
+
+    return head
+
