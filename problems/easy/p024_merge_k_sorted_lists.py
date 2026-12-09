@@ -14,13 +14,10 @@ Returns:
 """
 
 def merge_k_sorted_lists(lists: list[list[int]]) -> list[int]:
-    """
-    Merge k Sorted Lists.
 
-    Args:
-        lists (list[list[int]]): List of k sorted lists (0-indexed)
+    res = []
 
-    Returns:
-        list[int]: Merged sorted list
-    """
-    pass
+    for list in lists:
+        res.extend(list)
+
+    return sorted(res)
