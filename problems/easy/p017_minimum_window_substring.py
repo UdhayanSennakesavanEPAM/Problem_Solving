@@ -13,16 +13,25 @@ Args:
 Returns:
     str: The minimum window substring containing all characters of t
 """
+import sys
 
 def minimum_window_substring(s: str, t: str) -> str:
-    """
-    Minimum Window Substring.
+    minlen = sys.maxsize
+    minwindow = ''
 
-    Args:
-        s (str): The source string (0-indexed)
-        t (str): The target string (0-indexed)
+    for i in range(0, len(s)):
+        for j in range(i, len(s)):
+            substr = s[i:j+1]
+            if all_t_present(substr, t):
+                if minlen > len(substr):
+                    minlen = len(substr)
+                    minwindow = substr
+    return minwindow
 
-    Returns:
-        str: The minimum window substring containing all characters of t
-    """
-    pass
+def all_t_present(substr, t):
+
+    for char in t:
+        if substr.count(char) < t.count(char):
+            return False
+
+    return True
