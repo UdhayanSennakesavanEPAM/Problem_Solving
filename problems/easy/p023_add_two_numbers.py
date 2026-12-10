@@ -15,14 +15,22 @@ Returns:
 """
 
 def add_two_numbers(l1: list[int], l2: list[int]) -> list[int]:
-    """
-    Add Two Numbers.
 
-    Args:
-        l1 (list[int]): First number as a list (reverse order, 0-indexed)
-        l2 (list[int]): Second number as a list (reverse order, 0-indexed)
+    l1.reverse()
+    l2.reverse()
+    res = []
 
-    Returns:
-        list[int]: The sum as a list (reverse order)
-    """
-    pass
+    carry = 0
+
+    for i in range(len(l1)):
+        sum = l1[i] + l2[i]
+        ans = carry
+        if sum > 9:
+            carry = 1
+        else:
+            carry = 0
+        ans += sum%10
+        res.append(int(ans))
+
+    return res
+
