@@ -22,18 +22,8 @@ Args:
 Returns:
     float: x raised to the power n
 """
-
+import math
 def powx_n(x: float, n: int) -> float:
-    """
-    Pow(x, n).
-
-    Args:
-        x (float): Base value
-        n (int): Exponent
-
-    Returns:
-        float: x raised to the power n
-    """
-    # TODO: implement
-    pass
+    return math.pow(x, n)
+    
 
