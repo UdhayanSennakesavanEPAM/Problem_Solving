@@ -15,14 +15,12 @@ Returns:
 """
 
 def jump_game(nums: list[int]) -> bool:
-    """
-    Jump Game.
 
-    Args:
-        nums (list[int]): List of integers (0-indexed)
+    reach = 0
+    for i in range(len(nums)):
+        if reach < i:
+            return False
 
-    Returns:
-        bool: True if you can reach the last index, False otherwise
-    """
-    # TODO: implement
-    pass
+        reach = max(reach, i+nums[i])
+
+    return True
