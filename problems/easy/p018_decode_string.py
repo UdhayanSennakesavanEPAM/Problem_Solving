@@ -14,13 +14,32 @@ Returns:
 """
 
 def decode_string(s: str) -> str:
-    """
-    Decode String.
 
-    Args:
-        s (str): The encoded string (0-indexed)
+    num_list = []
+    char_list = []
+    num = 0
 
-    Returns:
-        str: The decoded string
-    """
-    pass
+    for char in s:
+        if char.isdecimal():
+            num = num * 10 + int(char)
+        elif char.isalpha():
+            char_list.append(char)
+        elif char == '[':
+            char_list.append(char)
+            num_list.append(num)
+            num = 0
+        else:
+            count = num_list.pop()
+            temp = ""
+
+            while char_list and char_list[-1] != '[':
+                temp = char_list.pop() + temp
+
+            char_list.pop()
+            temp = temp * count
+
+            char_list.extend(temp)
+
+    return "".join(char_list)
+
+
