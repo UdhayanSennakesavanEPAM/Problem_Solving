@@ -14,14 +14,15 @@ Examples (0-indexed):
 """
 
 def valid_parentheses(s: str) -> bool:
-    """
-    Check if parentheses in the string are valid.
+    lst = []
+    for char in s:
+        if char == '(' or char == '[' or char == '{':
+            lst.append(char)
+        else:
+            if not lst:
+                return False
+            prev = lst.pop()
+            if char == ')' and prev != '(' or char == ']' and prev != '[' or char == '}' and prev != '{':
+                return False
 
-    Args:
-        s (str): Input string containing only '(', ')', '{', '}', '[' and ']'
-
-    Returns:
-        bool: True if the string is valid, False otherwise
-    """
-    # TODO: implement
-    pass
+    return len(lst) == 0
