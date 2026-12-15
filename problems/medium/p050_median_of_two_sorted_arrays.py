@@ -16,15 +16,12 @@ Returns:
 """
 
 def median_of_two_sorted_arrays(nums1: list[int], nums2: list[int]) -> float:
-    """
-    Median of Two Sorted Arrays.
+    nums1.extend(nums2)
+    res = 0.0
+    nums1.sort()
+    if len(nums1) % 2 == 0:
+        res = ( nums1[len(nums1)//2] + nums1[len(nums1)//2] ) / 2
+    else:
+        res = nums1[(len(nums1)//2)]
 
-    Args:
-        nums1 (list[int]): First sorted array (0-indexed)
-        nums2 (list[int]): Second sorted array (0-indexed)
-
-    Returns:
-        float: Median value
-    """
-    # TODO: implement
-    pass
+    return res
