@@ -13,14 +13,17 @@ Example:
 from typing import Any, List
 
 def daily_temperatures(temperatures: List[int]) -> List[int]:
-    """
-    Compute the number of days to wait until a warmer temperature.
 
-    Args:
-        temperatures (List[int]): List of daily temperatures
+    res = []
+    for i in range(len(temperatures)):
+        count = 1
+        for j in range(i+1, len(temperatures)):
+            if temperatures[j] > temperatures[i]:
+                res.append(count)
+                break
+            else:
+                count += 1
+        if j == len(temperatures)-1:
+            res.append(0)
 
-    Returns:
-        List[int]: List of days to wait for a warmer temperature
-    """
-    # TODO: implement
-    pass
+    return res
