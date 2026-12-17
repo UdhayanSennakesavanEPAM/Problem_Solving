@@ -23,15 +23,20 @@ Returns:
 """
 
 def fibonacci_number(n: int) -> int:
-    """
-    Fibonacci Number.
 
-    Args:
-        n (int): Index (0-indexed)
+    a = 0
+    b = 1
 
-    Returns:
-        int: Fibonacci number at index n
-    """
-    # TODO: implement
-    pass
+    if n == 0:
+        return a
+    elif n == 1:
+        return b
+    else:
+        c = 0
+        for i in range(1, n):
+            c = a+b
+            a = b
+            b = c
+
+    return c
 
