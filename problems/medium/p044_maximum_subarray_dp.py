@@ -15,14 +15,20 @@ Returns:
 """
 
 def maximum_subarray_dp(nums: list[int]) -> int:
-    """
-    Maximum Subarray (DP).
+    res = []
+    max_sum = float('-inf')
 
-    Args:
-        nums (list[int]): List of integers (0-indexed)
+    for i in range(len(nums)):
+        sum = nums[i]
+        if sum > max_sum:
+            res = nums[i]
+            max_sum = sum
+        for j in range(i+1, len(nums)):
+            sum += nums[j]
+            if sum > max_sum:
+                res = nums[i:j+1]
+                max_sum = sum
 
-    Returns:
-        int: Maximum subarray sum
-    """
-    # TODO: implement
-    pass
+    return max_sum
+
+
